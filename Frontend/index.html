@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Billing Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SaaS Billing Dashboard</h1>
+            <p>Panel de pruebas para el Motor de Facturación</p>
+        </header>
+
+        <main>
+            <div class="card auth-card" id="authSection">
+                <h2>1. Simular Autenticación</h2>
+                <p>Genera un token JWT simulado para interactuar con la API segura.</p>
+                <button id="btnLogin" class="btn primary">Generar Token (Login)</button>
+                <p id="tokenStatus" class="status-text"></p>
+            </div>
+
+            <div class="card sub-card disabled" id="subSection">
+                <h2>2. Iniciar Suscripción</h2>
+                <p>Simula la creación de una suscripción premium.</p>
+                <div class="plan-selector">
+                    <label>
+                        <input type="radio" name="plan" value="premium_monthly" checked>
+                        Premium Gym ($50/mes)
+                    </label>
+                </div>
+                <button id="btnSubscribe" class="btn primary" disabled>Suscribirse</button>
+                <div id="subResponse" class="response-box hidden"></div>
+            </div>
+
+            <div class="card webhook-card" id="webhookSection">
+                <h2>3. Simular Webhook (Stripe)</h2>
+                <p>Dispara manualmente el evento de pago exitoso (como si fueras Stripe).</p>
+                <input type="text" id="invoiceId" placeholder="Invoice ID (ej. in_123)">
+                <input type="text" id="subscriptionId" placeholder="Sub ID (ej. sub_123)">
+                <button id="btnWebhookSuccess" class="btn success">Simular Pago Exitoso</button>
+                <button id="btnWebhookFail" class="btn danger">Simular Pago Fallido</button>
+                <div id="webhookResponse" class="response-box hidden"></div>
+            </div>
+            
+            <div class="card health-card">
+                <h2>Estado del Sistema</h2>
+                <button id="btnCheckHealth" class="btn secondary">Chequear Salud (Backend)</button>
+                <div id="healthResponse" class="response-box hidden"></div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
